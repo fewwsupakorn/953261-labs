@@ -101,3 +101,11 @@ export function namesByCategory(menu) {
     {}
   );
 }
+
+// Part D: Your own function. :(
+export function cheapDrinks(menu, maxPrice) {
+  return availableItems(menu)
+    .filter((item) => item.category === "drink" && item.price <= maxPrice)
+    .sort((a, b) => a.price - b.price)
+    .map(menuLine);
+}
