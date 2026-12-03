@@ -7,24 +7,33 @@
 //   If the server answers with an error status (404, 500…), throw new Error(`HTTP ${status}`).
 //   Hint: two awaits. res.ok is false for 404 and 500.
 export async function getJSON(url) {
-  // TODO Task 1
+  const res = await fetch(url); // 1. wait for the answer (status + headers)
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`); // fetch does not throw for 404 or 500
+  }
+  return await res.json(); // 2. wait for the body and parse the JSON text
 }
 
 // Task 2 — all menu items: GET /api/menu
 //   Hint: one line that uses getJSON and a template literal: `${base}/api/menu`
 export async function getMenu(base = "") {
-  // TODO Task 2
+  return await getJSON(`${base}/api/menu`);
 }
 
 // Task 3 — one item: GET /api/menu/<id>   (an unknown id throws "HTTP 404")
 export async function getItem(id, base = "") {
-  // TODO Task 3
+  return await getJSON(`${base}/api/menu/${id}`);
 }
 
 // Task 4 — the shop (GET /api/shop) AND the menu, fetched at the same time with Promise.all.
 //   Returns { shop, menu }
 export async function getPageData(base = "") {
-  // TODO Task 4
+  // start both requests, then wait once for both answers
+  const [shop, menu] = await Promise.all([
+    getJSON(`${base}/api/shop`),
+    getJSON(`${base}/api/menu`),
+  ]);
+  return { shop, menu };
 }
 
 // Task 8 (Part D, solo) — current weather in Chiang Mai from the public Open-Meteo API.
@@ -34,5 +43,7 @@ export const WEATHER_URL =
   "&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FBangkok";
 
 export async function getWeather() {
-  // TODO Task 8
+  const data = await getJSON(WEATHER_URL);
+  const { temperature_2m, relative_humidity_2m, time } = data.current;
+  return { temperature: temperature_2m, humidity: relative_humidity_2m, time };
 }
