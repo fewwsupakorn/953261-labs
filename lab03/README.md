@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Mr.Supakorn Buthsak |
+| **Nickname** | Phil |
+| **Student ID** | 692115042 |
 | **Section** | 701 |
 
 ## How to run
@@ -26,8 +26,8 @@ _Add a screenshot of your page with the weather line: save it as `screenshot.png
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: why does `fetch` need `await` twice? What does your page show while it waits, and when it fails?_
+fetch needs await twice because the first one waits for the server’s response, while the second waits for the response body to be read and converted from JSON into usable data. While my page waits, it shows “Loading menu…”, and if loading fails, it shows a clear error message so the user knows what happened.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used AI to help write and explain my code errors. I fix it and ran npm test and npm start to check it.
